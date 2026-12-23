@@ -31,3 +31,10 @@ Dane źródłowe: `exercises.json` (łatwa edycja) oraz `exercises.js` (ładowan
 ## Dane użytkownika
 
 Historia i własne wpisy pozostają w IndexedDB na urządzeniu. Przed aktualizacją wykonaj eksport JSON z aplikacji.
+
+
+## Workout Randomizer v4
+- Duration slider: 45–120 minutes in 5-minute increments.
+- Muscle-group on/off toggles; selection is saved locally.
+- Generate button builds a session from selected groups and the exercise library.
+- Reroll replaces one exercise within its muscle group.
