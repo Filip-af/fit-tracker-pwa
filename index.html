@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827"><meta name="description" content="Offline workout tracker">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>LiftLog — trening</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div><div class="eyebrow">OFFLINE WORKOUT TRACKER</div><h1>Lift<span>Log</span></h1></div><button id="installBtn" class="ghost hidden">Install</button></header>
+<nav class="tabs" aria-label="Nawigacja"><button class="tab active" data-view="today">Dzisiaj</button><button class="tab" data-view="library">Ćwiczenia</button><button class="tab" data-view="history">Historia</button><button class="tab" data-view="settings">Dane</button></nav>
+<main>
+<section id="view-today" class="view active">
+  <div class="section-head"><div><div class="eyebrow">TWÓJ PLAN</div><h2 id="todayTitle">Trening A</h2><p id="todaySubtitle" class="muted">Pełne ciało · poniedziałek</p></div><button id="rotateBtn" class="secondary">Zmień A/B/C</button></div>
+  <div class="stats"><div class="stat"><strong id="sessionCount">0</strong><span>treningów</span></div><div class="stat"><strong id="lastSession">—</strong><span>ostatni trening</span></div><div class="stat"><strong id="exerciseCount">0</strong><span>ćwiczeń</span></div></div>
+  <div class="card"><div class="row between"><h3>Aktywny trening</h3><span class="pill" id="planTag">PLAN A</span></div><div id="workoutList"></div><div class="actions"><button id="addExerciseBtn" class="secondary">＋ Dodaj ćwiczenie</button><button id="finishBtn" class="primary">Zapisz trening</button></div></div>
+  <p class="hint">Wpisuj ciężar i powtórzenia dla każdej serii. Ciężar zapisujemy w kg. Możesz zostawić puste pole, jeśli ćwiczenie pomijasz.</p>
+</section>
+<section id="view-library" class="view">
+  <div class="section-head"><div><div class="eyebrow">BAZA</div><h2>Ćwiczenia</h2><p class="muted">Filtruj, dodawaj i edytuj własne pozycje.</p></div><button id="newExerciseBtn" class="primary">＋ Dodaj</button></div>
+  <input id="searchExercises" class="input" placeholder="Szukaj ćwiczenia…">
+  <div class="filters" id="muscleFilters"></div><div id="libraryList"></div>
+</section>
+<section id="view-history" class="view">
+  <div class="section-head"><div><div class="eyebrow">POSTĘPY</div><h2>Historia</h2><p class="muted">Zapisane sesje i najlepsze wyniki.</p></div></div>
+  <div class="stats"><div class="stat"><strong id="historyTotal">0</strong><span>sesji</span></div><div class="stat"><strong id="totalVolume">0</strong><span>kg łącznego tonażu*</span></div></div>
+  <div id="historyList"></div><p class="hint">* Tonaż = suma ciężar × powtórzenia. Wynik orientacyjny; maszyny mogą mieć różne przełożenia.</p>
+</section>
+<section id="view-settings" class="view">
+  <div class="section-head"><div><div class="eyebrow">KOPIA ZAPASOWA</div><h2>Dane i ustawienia</h2><p class="muted">Twoje dane pozostają na tym urządzeniu.</p></div></div>
+  <div class="card"><h3>Backup</h3><p class="muted">Eksportuj całą bazę do pliku JSON. Import pozwala odtworzyć treningi i ćwiczenia.</p><div class="actions"><button id="exportBtn" class="primary">Eksportuj dane</button><label class="secondary file-label">Importuj JSON<input id="importFile" type="file" accept="application/json"></label></div></div>
+  <div class="card"><h3>Plan tygodnia</h3><p class="muted">Poniedziałek: A · Czwartek: B · Sobota: C · Niedziela: lekka regeneracja.</p><button id="resetPlanBtn" class="secondary">Przywróć przykładowe plany</button></div>
+  <div class="card"><h3>O aplikacji</h3><p class="muted">LiftLog działa lokalnie. Odinstalowanie aplikacji lub wyczyszczenie danych przeglądarki może usunąć historię — rób backup.</p><p class="muted">Wersja 1.0 · GitHub Pages ready</p></div>
+</section>
+</main>
+<dialog id="exerciseDialog"><form method="dialog" id="exerciseForm"><div class="row between"><h3 id="dialogTitle">Dodaj ćwiczenie</h3><button class="icon-btn" value="cancel" aria-label="Zamknij">✕</button></div><input type="hidden" id="editId"><label>Nazwa<input id="exName" class="input" required maxlength="60" placeholder="np. Chest Press"></label><label>Partia<select id="exMuscle" class="input"><option>Klatka</option><option>Plecy</option><option>Barki</option><option>Biceps</option><option>Triceps</option><option>Przedramiona</option><option>Czworogłowe</option><option>Dwugłowe uda</option><option>Pośladki</option><option>Łydki</option><option>Brzuch</option><option>Core</option></select></label><label>Sprzęt<select id="exEquipment" class="input"><option>Maszyna</option><option>Wyciąg</option><option>Hantle</option><option>Sztanga</option><option>Masa ciała</option><option>Inne</option></select></label><label>Uwagi (opcjonalnie)<input id="exNotes" class="input" maxlength="120" placeholder="np. chwyt neutralny"></label><div class="actions"><button class="secondary" value="cancel">Anuluj</button><button id="saveExerciseBtn" class="primary" value="default">Zapisz</button></div></form></dialog>
+<dialog id="addDialog"><form method="dialog"><div class="row between"><h3>Dodaj do treningu</h3><button class="icon-btn" value="cancel">✕</button></div><input id="addSearch" class="input" placeholder="Szukaj ćwiczenia…"><div id="addChoices"></div></form></dialog>
+<div id="toast" role="status" class="toast"></div>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,11 @@
+{
+  "name": "LiftLog — trening i progres",
+  "short_name": "LiftLog",
+  "description": "Offline tracker treningowy z lokalną historią i biblioteką ćwiczeń.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
