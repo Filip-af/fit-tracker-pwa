@@ -38,3 +38,8 @@ Historia i własne wpisy pozostają w IndexedDB na urządzeniu. Przed aktualizac
 - Muscle-group on/off toggles; selection is saved locally.
 - Generate button builds a session from selected groups and the exercise library.
 - Reroll replaces one exercise within its muscle group.
+
+
+## Profil sprzętowy (v5)
+
+Randomizer ma filtry dostępnego sprzętu: maszyny, wyciągi, hantle i ławki, sztangi i rack, masa ciała oraz inne. Profil domyślny odpowiada zgłoszonemu wyposażeniu siłowni. Generator i Reroll respektują wybrane kategorie sprzętu. Cardio (bieżnia, rower, orbitrek) jest dostępne jako aktywność rozgrzewkowa/regeneracyjna, nie jako ćwiczenie siłowe z biblioteki.
